@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Verificados</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Correos Verificados</h1>
+  </header>
+  <main>
+    <p><a href="{{ url_for('solicitar_correo') }}">Volver al inicio</a></p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">
+          <ul>
+            {% for m in messages %}
+              <li>{{ m }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% if rows %}
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Correo</th>
+              <th>Contraseña</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in rows %}
+              <tr>
+                <td>{{ r.correo }}</td>
+                <td>{{ r.password }}</td>
+                <td>
+                  <form method="post" action="{{ url_for('verificados_borrar') }}" style="margin:0;">
+                    <input type="hidden" name="correo" value="{{ r.correo }}">
+                    <button type="submit" class="btn-danger"
+                       onclick="return confirm('¿Eliminar {{ r.correo }} de verificados?')">Eliminar</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p>No hay correos verificados todavía.</p>
+    {% endif %}
+  </main>
+</body>
+</html>

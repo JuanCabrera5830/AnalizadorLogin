@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Verificar código</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Confirmación de Código</h1>
+  </header>
+  <main>
+    <h2>Introduce el código que recibiste en {{ session.email }}</h2>
+    <form method="post">
+      <input type="text" name="verification_code" placeholder="Código de 6 dígitos" required pattern="\d{6}">
+      <input type="submit" value="Verificar">
+    </form>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">
+          <ul>
+            {% for message in messages %}
+              <li>{{ message }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <p><a href="{{ url_for('solicitar_correo') }}">Volver</a></p>
+  </main>
+</body>
+</html>

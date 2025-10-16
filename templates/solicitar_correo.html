@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Verificar correo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    .toggle-password-btn {
+      padding: 12px 20px;
+      background-color: #0056b3;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      width: 100%;
+      margin-bottom: 12px;
+    }
+    .toggle-password-btn:hover {
+      background-color: #003d80;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Verificación de Correo</h1>
+  </header>
+  <main>
+    <h2>Introduce tu correo y contraseña</h2>
+
+    <form method="post">
+      <input type="email" name="email" placeholder="Correo electrónico" required>
+
+      <input type="password" id="password" name="password" placeholder="Contraseña" required>
+
+      <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirmar contraseña" required>
+
+      <button type="button" class="toggle-password-btn" onclick="togglePassword()">Mostrar contraseña</button>
+
+      <input type="submit" value="Enviar código">
+    </form>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">
+          <ul>
+            {% for message in messages %}
+              <li>{{ message }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <p><a href="{{ url_for('verificados') }}">Ver correos verificados</a></p>
+  </main>
+
+  <script>
+    function togglePassword() {
+      const input = document.getElementById('password');
+      const btn = document.querySelector('.toggle-password-btn');
+
+      if (input.type === "password") {
+        input.type = "text";
+        btn.textContent = "Ocultar contraseña";
+      } else {
+        input.type = "password";
+        btn.textContent = "Mostrar contraseña";
+      }
+    }
+  </script>
+</body>
+</html>
